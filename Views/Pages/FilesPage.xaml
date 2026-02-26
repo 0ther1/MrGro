@@ -1,0 +1,110 @@
+﻿<Page x:Class="MrGro.Views.Pages.FilesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+      xmlns:local="clr-namespace:MrGro.Views.Pages"
+      xmlns:res="clr-namespace:MrGro.Resources"
+      xmlns:b="clr-namespace:MrGro.Behaviors"
+      xmlns:conv="clr-namespace:MrGro.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800">
+
+    <Page.Resources>
+        <conv:EnumToBooleanConverter x:Key="EnumToBooleanConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Padding="5" Text="{x:Static res:Strings.FilesPage_Help}" TextWrapping="Wrap"/>
+
+        <ToolBar Grid.Row="1" Margin="0,5,0,0">
+            <Button Command="{Binding AddFilesCommand}" ToolTip="{x:Static res:Strings.Common_AddFiles}">
+                <Image Source="{StaticResource AddFileIcon}" Width="20" Height="20"/>
+            </Button>
+            <Button Command="{Binding AddFoldersCommand}" ToolTip="{x:Static res:Strings.FilesPage_AddFolders}">
+                <Image Source="{StaticResource AddFolderIcon}" Width="20" Height="20"/>
+            </Button>
+            <Button Command="{Binding RemoveFilesCommand}" ToolTip="{x:Static res:Strings.Common_RemoveFiles}">
+                <Image Source="{StaticResource RemoveIcon}" Width="20" Height="20" Style="{StaticResource ButtonImageStyle}"/>
+            </Button>
+
+            <Separator/>
+
+            <Button Command="{Binding CheckAllCommand}" ToolTip="{x:Static res:Strings.FilesPage_CheckSelected}">
+                <Image Source="{StaticResource CheckIcon}" Width="20" Height="20" Style="{StaticResource ButtonImageStyle}"/>
+            </Button>
+            <Button Command="{Binding UncheckAllCommand}" ToolTip="{x:Static res:Strings.FilesPage_UncheckSelected}">
+                <Image Source="{StaticResource UncheckIcon}" Width="20" Height="20" Style="{StaticResource ButtonImageStyle}"/>
+            </Button>
+            <RibbonSplitButton SmallImageSource="/Resources/Icons/Conflict.png">
+                <RibbonGallery ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                    <RibbonGalleryCategory Header="{x:Static res:Strings.FilesPage_ConflictResolvePolicy}">
+                        <RibbonGalleryItem>
+                            <RadioButton GroupName="ConflictResolvePolicy" Content="{x:Static res:Strings.FilesPage_ConflictResolvePolicy_Manual}" IsChecked="{Binding ConflictResolvePolicy, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Manual}"/>
+                        </RibbonGalleryItem>
+                        <RibbonGalleryItem>
+                            <RadioButton GroupName="ConflictResolvePolicy" Content="{x:Static res:Strings.FilesPage_ConflictResolvePolicy_PreferDisk}" IsChecked="{Binding ConflictResolvePolicy, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=PreferDisk}"/>
+                        </RibbonGalleryItem>
+                        <RibbonGalleryItem>
+                            <RadioButton GroupName="ConflictResolvePolicy" Content="{x:Static res:Strings.FilesPage_ConflictResolvePolicy_PreferGro}" IsChecked="{Binding ConflictResolvePolicy, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=PreferGro}"/>
+                        </RibbonGalleryItem>
+                    </RibbonGalleryCategory>
+                </RibbonGallery>
+
+            </RibbonSplitButton>
+
+            <Separator/>
+
+            <Label Content="{x:Static res:Strings.FilesPage_Filter}"/>
+            <TextBox MinWidth="200" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Command="{Binding ClearFilterCommand}" ToolTip="{x:Static res:Strings.Common_Clear}">
+                <Image Source="{StaticResource ClearFilterIcon}" Width="20" Height="20" Style="{StaticResource ButtonImageStyle}"/>
+            </Button>
+
+            <Label Content="{Binding FileCounter}"/>
+
+        </ToolBar>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Files}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" AutoGenerateColumns="False" IsReadOnly="True">
+            <i:Interaction.Behaviors>
+                <b:BindableDataGridSelectedItemsBehavior SelectedItems="{Binding SelectedItems}" ViewModel="{Binding}"/>
+            </i:Interaction.Behaviors>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMissing}" Value="True">
+                            <Setter Property="Background" Value="LightCoral"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsMissing}" Value="False">
+                            <Setter Property="Background" Value="White"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="{x:Static res:Strings.FilesPage_Include}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Path}" Header="{x:Static res:Strings.FilesPage_File}"/>
+                <DataGridTextColumn Binding="{Binding Source}" Header="{x:Static res:Strings.FilesPage_Source}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5">
+            <Button MinWidth="70" Padding="10,3" Margin="5,0" Click="OnBackClick" Content="{x:Static res:Strings.Common_Back}"/>
+            <Button MinWidth="70" Padding="10,3" Click="OnNextClick" Content="{x:Static res:Strings.Common_Next}"/>
+        </StackPanel>
+    </Grid>
+</Page>

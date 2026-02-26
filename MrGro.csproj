@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Resources\Icons\AppIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Icons\Add.png" />
+    <None Remove="Resources\Icons\AddFile.png" />
+    <None Remove="Resources\Icons\AddFolder.png" />
+    <None Remove="Resources\Icons\AppIcon.ico" />
+    <None Remove="Resources\Icons\AppIcon.png" />
+    <None Remove="Resources\Icons\Check.png" />
+    <None Remove="Resources\Icons\ClearFilter.png" />
+    <None Remove="Resources\Icons\Conflict.png" />
+    <None Remove="Resources\Icons\Load.png" />
+    <None Remove="Resources\Icons\Remove.png" />
+    <None Remove="Resources\Icons\Save.png" />
+    <None Remove="Resources\Icons\Uncheck.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Icons\AppIcon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Icons\Add.png" />
+    <Resource Include="Resources\Icons\AddFile.png" />
+    <Resource Include="Resources\Icons\AddFolder.png" />
+    <Resource Include="Resources\Icons\AppIcon.ico" />
+    <Resource Include="Resources\Icons\AppIcon.png" />
+    <Resource Include="Resources\Icons\Check.png" />
+    <Resource Include="Resources\Icons\ClearFilter.png" />
+    <Resource Include="Resources\Icons\Conflict.png" />
+    <Resource Include="Resources\Icons\Load.png" />
+    <Resource Include="Resources\Icons\Remove.png" />
+    <Resource Include="Resources\Icons\Save.png" />
+    <Resource Include="Resources\Icons\Uncheck.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources\Strings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Strings.ru.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_AddFiles" xml:space="preserve">
+    <value>Добавить файлы</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Common_GroFilter" xml:space="preserve">
+    <value>GRO архивы (*.gro)|*.gro</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="Common_RemoveFiles" xml:space="preserve">
+    <value>Удалить выбранные файлы</value>
+  </data>
+  <data name="MainWindow_Title" xml:space="preserve">
+    <value>Mr Gro</value>
+  </data>
+  <data name="SessionPage_CreateProfile" xml:space="preserve">
+    <value>Создать новый профиль</value>
+  </data>
+  <data name="SessionPage_RemoveProfile" xml:space="preserve">
+    <value>Удалить выделенный профиль</value>
+  </data>
+  <data name="SessionPage_ExcludeGro" xml:space="preserve">
+    <value>Исключаемые GRO</value>
+  </data>
+  <data name="SessionPage_ExcludeGroHelp" xml:space="preserve">
+    <value>Зависимые файлы, найденные внутри этих архивов, не будут помечены для упаковки, и поиск зависимостей для них производиться не будет. Подходит для исключения стандартных ресурсов игры.</value>
+  </data>
+  <data name="SessionPage_GameDir" xml:space="preserve">
+    <value>Каталог игры</value>
+  </data>
+  <data name="SessionPage_Help" xml:space="preserve">
+    <value>Выберите каталог игры и добавьте включаемые/исключаемые GRO архивы. Вы также можете загрузить или сохранить эти параметры в профиль для использования в будущем.</value>
+  </data>
+  <data name="SessionPage_IncludeGro" xml:space="preserve">
+    <value>Включаемые GRO</value>
+  </data>
+  <data name="SessionPage_IncludeGroHelp" xml:space="preserve">
+    <value>Эти архивы будут использоваться при поиске зависимостей, и нужные файлы будут скопированы из них в создаваемый GRO.</value>
+  </data>
+  <data name="SessionPage_InvalidGameDirError" xml:space="preserve">
+    <value>Неверный каталог игры.</value>
+  </data>
+  <data name="SessionPage_LoadProfile" xml:space="preserve">
+    <value>Загрузить параметры из выделенного профиля</value>
+  </data>
+  <data name="SessionPage_SaveProfile" xml:space="preserve">
+    <value>Сохранить текущие параметры в выделенный профиль</value>
+  </data>
+  <data name="SessionPage_ProfilesHelp" xml:space="preserve">
+    <value>Сохраняйте, загружайте и редактируйте профили.</value>
+  </data>
+  <data name="SessionPage_NewProfileName" xml:space="preserve">
+    <value>Новый профиль</value>
+  </data>
+  <data name="SessionPage_EmptyGameDirError" xml:space="preserve">
+    <value>Пожалуйста, выберите каталог игры.</value>
+  </data>
+  <data name="FilesPage_Help" xml:space="preserve">
+    <value>Добавьте файлы, которые вы хотите запаковать. Все зависимые файлы будут найдены и добавлены автоматически. Подсказка: *.wld файлы не ссылаются на *.nfo файлы и наоборот. Добавляйте их вручную.</value>
+  </data>
+  <data name="FilesPage_Include" xml:space="preserve">
+    <value>Запаковывать</value>
+  </data>
+  <data name="FilesPage_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="FilesPage_Source" xml:space="preserve">
+    <value>Источник</value>
+  </data>
+  <data name="FilesPage_AddFolders" xml:space="preserve">
+    <value>Добавить папки</value>
+  </data>
+  <data name="FilesPage_SourceDisk" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="FilesPage_SourceMissing" xml:space="preserve">
+    <value>Не найден</value>
+  </data>
+  <data name="FilesPage_CheckSelected" xml:space="preserve">
+    <value>Отметить выделенные файлы</value>
+  </data>
+  <data name="FilesPage_UncheckSelected" xml:space="preserve">
+    <value>Снять отметку у выделенных файлов</value>
+  </data>
+  <data name="FilesPage_Filter" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Common_FilterAllFiles" xml:space="preserve">
+    <value>Все файлы (*.*)|*.*</value>
+  </data>
+  <data name="CrawlProgressDialog_Title" xml:space="preserve">
+    <value>Поиск зависимых файлов</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="CrawlProgressDialog_Help" xml:space="preserve">
+    <value>Идет поиск зависимых файлов, пожалуйста, подождите...</value>
+  </data>
+  <data name="CrawlConflictsDialog_Title" xml:space="preserve">
+    <value>Конфликты</value>
+  </data>
+  <data name="CrawlConflictsDialog_Help" xml:space="preserve">
+    <value>Эти зависимые файлы имеют несколько источников. Пожалуйста, выберите нужные источники для каждого файла.</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CrawlConflictsDialog_SetDisk" xml:space="preserve">
+    <value>Задать "Диск"</value>
+  </data>
+  <data name="CrawlConflictsDialog_SetFirstInclude" xml:space="preserve">
+    <value>Задать первый включающий GRO</value>
+  </data>
+  <data name="CrawlConflictsDialog_SetFirstExclude" xml:space="preserve">
+    <value>Задать первый исключающий GRO</value>
+  </data>
+  <data name="CrawlConflictsDialog_EmptySourceError" xml:space="preserve">
+    <value>{0}: пожалуйста, выберите источник!</value>
+  </data>
+  <data name="FilesPage_ConflictResolvePolicy" xml:space="preserve">
+    <value>Политика разрешения конфликтов</value>
+  </data>
+  <data name="FilesPage_ConflictResolvePolicy_Manual" xml:space="preserve">
+    <value>Вручную</value>
+  </data>
+  <data name="FilesPage_ConflictResolvePolicy_PreferDisk" xml:space="preserve">
+    <value>Предпочитать диск</value>
+  </data>
+  <data name="FilesPage_ConflictResolvePolicy_PreferGro" xml:space="preserve">
+    <value>Предпочитать GRO</value>
+  </data>
+  <data name="Common_Warning" xml:space="preserve">
+    <value>Внимание</value>
+  </data>
+  <data name="FilesPage_MissingFilesIncludedMessage" xml:space="preserve">
+    <value>Выбрано отсутствующих файлов для упаковки: {0}. Вы уверены, что хотите продолжить? Нажав "Да", вы пропустите эти файлы при упаковке GRO.</value>
+  </data>
+  <data name="PackPage_Help" xml:space="preserve">
+    <value>Выберите путь для создаваемого GRO файла и начните упаковку.</value>
+  </data>
+  <data name="PackPage_OutputGroPath" xml:space="preserve">
+    <value>Путь к GRO</value>
+  </data>
+  <data name="PackPage_BackToStart" xml:space="preserve">
+    <value>В начало</value>
+  </data>
+  <data name="PackPage_AbortButton" xml:space="preserve">
+    <value>Прервать</value>
+  </data>
+  <data name="PackPage_StartButton" xml:space="preserve">
+    <value>Начать</value>
+  </data>
+  <data name="PackPage_StatusAborted" xml:space="preserve">
+    <value>Прервано</value>
+  </data>
+  <data name="PackPage_StatusFinished" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="PackPage_StatusFailed" xml:space="preserve">
+    <value>Ошибка: {0}</value>
+  </data>
+  <data name="PackPage_StatusPacking" xml:space="preserve">
+    <value>Упаковка файлов {0}/{1}</value>
+  </data>
+  <data name="PackPage_StatusStart" xml:space="preserve">
+    <value>Нажмите "Начать"</value>
+  </data>
+  <data name="SessionPage_SessionParameters" xml:space="preserve">
+    <value>Параметры сессии</value>
+  </data>
+  <data name="SessionPage_Profiles" xml:space="preserve">
+    <value>Профили</value>
+  </data>
+  <data name="MainWindow_GroLoadErrors" xml:space="preserve">
+    <value>Не все GRO архивы были загружены из-за ошибок: {0}</value>
+  </data>
+  <data name="FilesPage_CounterText" xml:space="preserve">
+    <value>Отображено файлов: {0} из {1}; Отмеченных для упаковки: {2}</value>
+  </data>
+  <data name="FilesPage_NoFilesError" xml:space="preserve">
+    <value>Пожалуйста, добавьте файлы для упаковки!</value>
+  </data>
+  <data name="FilesPage_NoIncludedFilesError" xml:space="preserve">
+    <value>Пожалуйста, выберите файлы для упаковки!</value>
+  </data>
+</root>

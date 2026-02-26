@@ -1,0 +1,60 @@
+﻿<Window x:Class="MrGro.Views.Dialogs.CrawlConflictsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MrGro.Views.Dialogs"
+        xmlns:res="clr-namespace:MrGro.Resources"
+        xmlns:b="clr-namespace:MrGro.Behaviors"
+        mc:Ignorable="d"
+        Title="{x:Static res:Strings.CrawlConflictsDialog_Title}"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="SingleBorderWindow"
+        ShowInTaskbar="False"
+        Height="500"
+        Width="700">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" Text="{x:Static res:Strings.CrawlConflictsDialog_Help}" Padding="5"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5">
+            <Button Content="{x:Static res:Strings.CrawlConflictsDialog_SetDisk}" MinWidth="70" Padding="10,3" Command="{Binding SetDiskCommand}"/>
+            <Button Content="{x:Static res:Strings.CrawlConflictsDialog_SetFirstExclude}" MinWidth="70" Padding="10,3" Margin="5,0" Command="{Binding SetFirstExcludeCommand}"/>
+            <Button Content="{x:Static res:Strings.CrawlConflictsDialog_SetFirstInclude}" MinWidth="70" Padding="10,3" Command="{Binding SetFirstIncludeCommand}"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Files}" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" AutoGenerateColumns="False" SelectionMode="Extended">
+            <i:Interaction.Behaviors>
+                <b:BindableDataGridSelectedItemsBehavior SelectedItems="{Binding SelectedItems}" ViewModel="{Binding}"/>
+            </i:Interaction.Behaviors>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{x:Static res:Strings.FilesPage_File}" IsReadOnly="True" Binding="{Binding Path}"/>
+                <DataGridTemplateColumn Header="{x:Static res:Strings.FilesPage_Source}" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding SourceText}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <ComboBox ItemsSource="{Binding AvailableSources}"
+                                  SelectedIndex="{Binding SelectedIndex}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5">
+            <Button Content="{x:Static res:Strings.Common_Cancel}" MinWidth="70" Padding="10,3" Margin="5,0" IsCancel="True"/>
+            <Button Content="{x:Static res:Strings.Common_OK}" MinWidth="70" Padding="10,3" IsDefault="True" Click="OnOkClick"/>
+        </StackPanel>
+    </Grid>
+</Window>
